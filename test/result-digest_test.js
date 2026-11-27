@@ -103,6 +103,14 @@ describe('renderDigest', function () {
     assert.strictEqual(digest, '\n\nMentions by source:\n  X: 20\n  news: 5\n  peer review sites: 1');
   });
 
+  it('lists each result with its own per-source counts', function () {
+    const digest = renderDigest({
+      results: [{ rank: 1, title: 'A paper', score: 12, doi: '10.1/a', cited_by_posts_count: 9, cited_by_msm_count: 2, cited_by_tweeters_count: 7 }],
+    });
+
+    assert.match(digest, /^  1\. A paper \| score 12 \| 10\.1\/a \| X: 7, news: 2$/m);
+  });
+
   it('returns nothing for payloads with no items to index', function () {
     assert.strictEqual(renderDigest({ meta: { total: 0 }, data: [] }), '');
     assert.strictEqual(renderDigest({ error: 'result_too_large' }), '');

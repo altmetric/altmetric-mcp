@@ -1,6 +1,7 @@
 import assert from 'assert';
 import sinon from 'sinon';
 import { createTools } from '../lib/tools.js';
+import { enforceResultSizeLimit } from '../lib/output-limits.js';
 
 /**
  * Tests for MCP Tools
@@ -527,10 +528,11 @@ describe('MCP Tools', function () {
         }),
       });
 
-      const result = await toolHandlers.get_batch_attention_data({
+      // The titles reach the text through the digest, which index.js adds to every result.
+      const result = enforceResultSizeLimit(await toolHandlers.get_batch_attention_data({
         dois: ['10.1234/abc'],
         sort_by: 'score',
-      });
+      }));
 
       const textBlock = result.content[0].text;
       assert.ok(textBlock.includes('[redacted-suspicious-content]'));

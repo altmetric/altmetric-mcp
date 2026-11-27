@@ -88,6 +88,17 @@ describe('enforceResultSizeLimit', function () {
     assert.ok(sizeOf(out) <= MAX_RESULT_BYTES);
   });
 
+  it('trims a Details results list rather than discarding it', function () {
+    const results = Array.from({ length: 90 }, (_, i) => ({ rank: i + 1, title: `Paper ${i}`, abstract: 'x'.repeat(600), cited_by_msm_count: 3 }));
+    const result = { content: [{ type: 'text', text: 'summary' }], structuredContent: { found: 90, results } };
+
+    const out = enforceResultSizeLimit(result);
+
+    assert.ok(out.structuredContent.results.length < 90 && out.structuredContent.results.length >= 1);
+    assert.strictEqual(out.structuredContent.meta.available, 90);
+    assert.ok(sizeOf(out) <= MAX_RESULT_BYTES);
+  });
+
   it('does not discard a successful trim when the appended note/meta lands at the boundary', function () {
     // Fine-grained items so the largest fitting prefix lands within a few bytes
     // of the cap. The meta/note appended after trimming must not flip a good

@@ -55,7 +55,8 @@
     "diff": ">=8.0.3",
     "ajv": ">=8.18.0",
     "qs": ">=6.14.2",
-    "minimatch": ">=10.2.1",
+    "minimatch": ">=11.0.1",
+    "glob": ">=14.0.2",
     "serialize-javascript": ">=7.0.3"
   }
 }

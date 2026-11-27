@@ -89,6 +89,20 @@ describe('renderDigest', function () {
     assert.match(withMany, /…/);
   });
 
+  it('breaks a counts payload down by source, leaving out the totals', function () {
+    const digest = renderDigest({
+      score: 42,
+      cited_by_accounts_count: 30,
+      cited_by_posts_count: 40,
+      cited_by_msm_count: 5,
+      cited_by_tweeters_count: 20,
+      cited_by_peer_review_sites_count: 1,
+      cited_by_rdts_count: 0,
+    });
+
+    assert.strictEqual(digest, '\n\nMentions by source:\n  X: 20\n  news: 5\n  peer review sites: 1');
+  });
+
   it('returns nothing for payloads with no items to index', function () {
     assert.strictEqual(renderDigest({ meta: { total: 0 }, data: [] }), '');
     assert.strictEqual(renderDigest({ error: 'result_too_large' }), '');

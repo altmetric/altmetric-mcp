@@ -110,10 +110,13 @@ else
       fi
       info "Installing Node.js via Homebrew..."
       brew install node
+
+      # An older node from a version manager can sit ahead of Homebrew's on PATH.
+      export PATH="$(brew --prefix)/bin:$PATH"
       if check_node_version; then
         success "Node.js $(node --version) installed successfully."
       else
-        fail "Homebrew installed Node.js but the version is too old. Run: brew upgrade node"
+        fail "Node.js is still missing or older than ${REQUIRED_NODE_MAJOR}.${REQUIRED_NODE_MINOR}.0. Run: brew upgrade node && brew link node, then run this script again."
       fi
       ;;
     3)

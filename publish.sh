@@ -68,6 +68,24 @@ fi
 VERSION="v$PKG_VERSION"
 echo "✅ Version check passed: $VERSION"
 
+# Check the npm login before tagging, so a missing login cannot stop the
+# release after the tag is already on GitHub.
+echo ""
+echo "🔐 Checking npm login..."
+if npm view "altmetric-mcp@$PKG_VERSION" version >/dev/null 2>&1; then
+  echo "✅ Version $PKG_VERSION is already on npm, no login needed"
+else
+  if ! npm whoami >/dev/null 2>&1; then
+    echo "⚠️  Not logged in to npm, starting npm login..."
+    npm login
+  fi
+  if ! NPM_USER=$(npm whoami 2>/dev/null); then
+    echo "❌ Error: Could not confirm the npm login. Nothing has been tagged or published."
+    exit 1
+  fi
+  echo "✅ Logged in to npm as $NPM_USER"
+fi
+
 # Run tests
 echo ""
 echo "🧪 Running tests..."

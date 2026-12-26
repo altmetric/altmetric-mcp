@@ -120,7 +120,7 @@ Prefer to run the server yourself - offline, or managing API keys directly? Run 
 
 ### Prerequisites
 
-- **Node.js 20.6.0 or later** - an actively-supported [LTS release](https://nodejs.org/en/about/previous-releases) is recommended ([download](https://nodejs.org/))
+- **Node.js 22.12.0 or later** - an actively-supported [LTS release](https://nodejs.org/en/about/previous-releases) is recommended ([download](https://nodejs.org/))
 - **Altmetric API credentials** (at least one, both recommended - see *What access you need* above):
   - **Details Page API key** - Free tier or commercial access
   - **Explorer API key + secret** - Institutional access
@@ -301,7 +301,7 @@ For vulnerability reports and supported versions see [SECURITY.md](https://githu
 |---|---|
 | Sign-in window doesn't open / "authentication required" (hosted) | Your client must support remote MCP over HTTP with OAuth. In Claude Code run `/mcp` and authenticate; in Claude Desktop use the connector's **Connect** button. Make sure browser launches aren't blocked. |
 | Signed in but some tools are missing (hosted) | You only see tools for the products your Altmetric account can access (Explorer, Details Page, or both). If you expect more, contact your Altmetric account admin. |
-| `command not found: node` (local) | Node.js is not installed. [Download it here](https://nodejs.org/) (version 20.6.0 or later). |
+| `command not found: node` (local) | Node.js is not installed. [Download it here](https://nodejs.org/) (version 22.12.0 or later). |
 | Claude Desktop won't start after editing config (local) | The JSON file has a syntax error. Check for missing commas, unmatched brackets, or trailing commas. Paste it into [jsonlint.com](https://jsonlint.com) to validate. |
 | "MCP server failed to start" (local) | Run `npx -y altmetric-mcp` in Terminal to see the actual error. Usually a missing/invalid API key or Node.js version too old. |
 | Tools appear but return 403 errors | You're using a free-tier key with a commercial-tier tool (`get_citation_details`). Use `get_citation_counts` or `search_citations` instead. |

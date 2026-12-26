@@ -3,7 +3,7 @@
 # Altmetric MCP Installer for Claude Desktop (macOS)
 #
 # This script:
-#   1. Checks for (and optionally installs) Node.js >= 20.6.0
+#   1. Checks for (and optionally installs) Node.js >= 22.12.0
 #   2. Prompts for Altmetric API keys
 #   3. Configures Claude Desktop to use the Altmetric MCP server
 #   4. Offers to restart Claude Desktop
@@ -35,8 +35,8 @@ fail()    { printf '%b  %s\n' "${RED}x${NC}" "$1" >&2; exit 1; }
 # Trim leading/trailing whitespace without xargs
 trim() { local s="$1"; s="${s#"${s%%[![:space:]]*}"}"; s="${s%"${s##*[![:space:]]}"}"; printf '%s' "$s"; }
 
-REQUIRED_NODE_MAJOR=20
-REQUIRED_NODE_MINOR=6
+REQUIRED_NODE_MAJOR=22
+REQUIRED_NODE_MINOR=12
 CONFIG_DIR="$HOME/Library/Application Support/Claude"
 CONFIG_FILE="$CONFIG_DIR/claude_desktop_config.json"
 
